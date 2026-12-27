@@ -1,0 +1,178 @@
+/* Дизайн-токены brav-o.ru — источник: docs/research/design-tokens.css (извлечены из CSS сайта).
+ * Шрифт MuseoSansCyrl сайт отдаёт без CORS и он коммерческий — здесь используется запасной стек.
+ * Чтобы получить точный шрифт, подключите @font-face из docs/research/design-tokens.css на домене сайта. */
+:root {
+  /* ---------- Brand purple scale (mirrors the site's --color-purple-*) --- */
+  --bravo-purple-700: #483563; /* src: a{color}, headings/links, news titles ×22 */
+  --bravo-purple-600: #4F2A6D; /* src: .button, .cart-box, select text, gradient start ×46 (pixel-checked) */
+  --bravo-purple-550: #62458A; /* src: .v24-basket-nav (account tabs bar), .modal-message__title, sums ×6 */
+  --bravo-purple-500: #63438D; /* src: .category-config .price, .input-value-plus/minus, .tabs-list .current ×35 */
+  --bravo-purple-450: #6D4291; /* src: .v24-basket-proceed--alt:hover, .toast-success, .nav-catalog ×22 */
+  --bravo-purple-400: #7350A5; /* src: .button:after (hover sweep), .button.is-active ×12 */
+  --bravo-purple-300: #A89AC0; /* src: site :root --color-purple-300 */
+  --bravo-purple-250: #CBC0DB; /* src: input border, .v24-basket-proceed--alt border ×24 */
+  --bravo-purple-200: #DCD4E2; /* src: dividers .content-header, .v24-hr, .v24-basket-heading ×62 */
+  --bravo-purple-150: #DCD3E8; /* src: input/select bg, .input-value, .v25-tag, chips ×27 */
+  --bravo-purple-100: #F2F0F7; /* src: site :root --color-purple-100 */
+  --bravo-purple-75:  #F4EAFC; /* src: .v23-inflate-step, .v25-inflate-order, .lessons-filter bars */
+  --bravo-purple-50:  #F7F6FA; /* src: .v25-input, .v24-basket-step, inactive .v24-basket-checkout__tabs-item ×10 */
+  --bravo-purple-25:  #EEE9F4; /* src: .v24-switch__toggle (off), radio ring bg */
+  --bravo-lavender-soft: #F2EEF6; /* src: .cookie-notice, .v23-catalog-filter__form */
+
+  /* ---------- Pink / magenta accent ---------------------------------------- */
+  --bravo-pink-500: #E01F72;   /* src: .button-light, checkbox/radio "on", .v25-inflate-order__total, --color-pink ×34 */
+  --bravo-pink-400: #E93583;   /* src: .button-light:after (hover sweep) */
+  --bravo-pink-600: #C0246F;   /* src: .toast-error, .content-header-page:before, cookie link ×25 */
+  --bravo-pink-700: #BC3683;   /* src: header slogan "10 000 товаров…" (pixel-checked), menu hover ×10 */
+  --bravo-pink-gradient-end: #DA3385; /* src: .bg-style / .v26-top-mbar gradient end (pixel-checked) */
+
+  /* ---------- Semantic colours --------------------------------------------- */
+  --bravo-color-primary: var(--bravo-purple-600);
+  --bravo-color-primary-hover: var(--bravo-purple-400);
+  --bravo-color-primary-contrast: #FFFFFF;
+  --bravo-color-accent: var(--bravo-pink-500);
+  --bravo-color-accent-hover: var(--bravo-pink-400);
+  --bravo-gradient-brand: linear-gradient(90deg, #4F2A6D 0%, #DA3385 100%); /* src: .v26-top-mbar, .v26-nav-panel__content; .bg-style (top nav + footer) is a 30-stop version of the same */
+
+  --bravo-color-text: #000000;               /* src: body{color:#000} */
+  --bravo-color-text-brand: var(--bravo-purple-700); /* links, card titles */
+  --bravo-color-text-muted: rgba(0, 0, 0, 0.5);       /* src: .v24-basket-checkout__label, __brief, subtitles ×18 */
+  --bravo-color-text-subtle: #838383;        /* src: .v23-inflate-input__label, table th, --color-grey ×11 */
+  --bravo-color-text-placeholder: #9E8DB0;   /* src: ::placeholder ×7 */
+  --bravo-color-text-disabled: rgba(0, 0, 0, 0.3); /* src: .v24-basket-step--inactive titles */
+  --bravo-color-heading-modal: #532295;      /* src: .modal-header .caption */
+
+  --bravo-color-bg: #FFFFFF;                 /* page/card background */
+  --bravo-color-bg-soft: var(--bravo-purple-50);   /* inactive tabs, step headers, option cards */
+  --bravo-color-bg-band: var(--bravo-purple-75);   /* full-width lilac bands (steps, totals) */
+  --bravo-color-bg-field: var(--bravo-purple-150); /* default <input>/<select> fill, chips */
+
+  --bravo-color-border: var(--bravo-purple-200);        /* hairline dividers */
+  --bravo-color-border-strong: var(--bravo-purple-250); /* inputs, outline buttons */
+  --bravo-color-border-card: #E6E2EB;        /* src: .content-block */
+  --bravo-color-border-block: #DFD7E9;       /* src: .v24-basket-block, .v24-basket-deal */
+  --bravo-color-border-neutral: #E0E0E0;     /* src: .v25-input, .v24-basket-option__content */
+  --bravo-color-border-menu: #ECECEC;        /* src: .nav-catalog a, .modal-header */
+  --bravo-color-border-focus: #482E6B;       /* src: input:focus */
+
+  --bravo-color-success: #219653;            /* src: .v24-basket-summary__discount, .v24-basket-step__heading-count */
+  --bravo-color-success-bg: #D4FFBE;         /* src: .v24-basket-side-warning.green (text #2C8716) */
+  --bravo-color-success-text: #2C8716;
+  --bravo-color-danger: #EB091A;             /* src: totals, new prices, .v24-basket-side-warning ×7 */
+  --bravo-color-danger-bg: #FFEAEA;          /* src: .v24-basket-side-warning */
+  --bravo-color-warning-bg: #FFF7BB;         /* src: .v24-basket-side-warning.yellow */
+  --bravo-color-warning-text: #978D00;
+  --bravo-color-info-bg: #FFE5FF;            /* src: .v24-basket-side-warning.fiol */
+  --bravo-color-info-text: #6C0983;
+  --bravo-color-disabled-bg: #697582;        /* src: .button:disabled, .button--disabled */
+  --bravo-toast-success-bg: var(--bravo-purple-450); /* src: toastr override .toast-success */
+  --bravo-toast-error-bg: var(--bravo-pink-600);     /* src: toastr override .toast-error */
+  --bravo-color-logo-blue: #2B3589;          /* src: /local/templates/.default/img/v26-logo-min.svg fill */
+
+  /* ---------- Typography ---------------------------------------------------- */
+  --bravo-font-family: 'MuseoSansCyrl', 'Museo Sans Cyrl', 'Museo Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bravo-font-family-slab: 'MuseoCyrl', 'MuseoSansCyrl', Georgia, serif;
+  --bravo-font-weight-light: 300;   /* notes, cookie text */
+  --bravo-font-weight-regular: 400; /* = Museo Sans 500 file */
+  --bravo-font-weight-bold: 700;    /* h1, card/section titles, active tabs */
+  --bravo-font-weight-black: 900;   /* <strong>, prices (.category-config .price) */
+
+  --bravo-font-size-xs: 12px;   /* labels, notes (.v23-inflate-input__label) ×76 */
+  --bravo-font-size-sm: 13px;   /* field labels .v24-basket-checkout__label, side notes ×32 */
+  --bravo-font-size-md: 14px;   /* secondary text, footer, toast ×103 (most frequent) */
+  --bravo-font-size-base: 16px; /* body (16px/1.4) ×60 */
+  --bravo-font-size-lg: 18px;   /* option titles, proceed button ×35 */
+  --bravo-font-size-xl: 20px;   /* section titles .v23-inflate-checkout__title, segmented items ×63 */
+  --bravo-font-size-2xl: 24px;  /* h2 .v24-basket-title-3, modal caption, big price ×24 */
+  --bravo-font-size-3xl: 32px;  /* h1 .v24-basket-title-1 (bold, lh 1) / home h1 */
+  --bravo-font-size-4xl: 36px;  /* .content-header .title (page h1, weight normal) */
+  --bravo-line-height-tight: 1.1;
+  --bravo-line-height-snug: 1.2; /* .v24-basket-layout */
+  --bravo-line-height-base: 1.4; /* body */
+
+  /* ---------- Radii ---------------------------------------------------------- */
+  --bravo-radius-xs: 2px;     /* segmented container, account tab items */
+  --bravo-radius-sm: 4px;     /* v24/v25 inputs, tags, chips, tab bar, tooltips ×58 */
+  --bravo-radius-btn: 5px;    /* classic .button, base input/select, .input-value ×31 */
+  --bravo-radius-md: 6px;     /* cards: .content-block, .v24-basket-block, option cards ×49 */
+  --bravo-radius-modal: 7px;  /* .modal */
+  --bravo-radius-lg: 8px;     /* .cookie-notice top corners */
+  --bravo-radius-switch: 15px;/* .v24-switch__toggle */
+  --bravo-radius-pill: 9999px;/* .v25-toast */
+  --bravo-radius-round: 50%;  /* radio dots, badges, close button */
+
+  /* ---------- Shadows -------------------------------------------------------- */
+  --bravo-shadow-card: 0 2px 2px rgba(86, 62, 119, 0.25);   /* src: .content-block, .header-main, .nav-catalog ×19 */
+  --bravo-shadow-block: 0 2px 2px 0 rgba(0, 0, 0, 0.1);     /* src: .v24-basket-block */
+  --bravo-shadow-modal: 0 4px 10px rgba(0, 0, 0, 0.17);     /* src: .modal */
+  --bravo-shadow-popover: 0 20px 48px 0 rgba(0, 0, 0, 0.1), 0 5px 18px 0 rgba(0, 0, 0, 0.15); /* src: .v24-product-price__tooltip-content */
+  --bravo-shadow-bottom-bar: 0 -12px 6px 0 rgba(0, 0, 0, 0.05); /* src: .v26-nav-panel__content */
+  --bravo-overlay: rgba(0, 0, 0, 0.3); /* src: .fancybox-is-open .fancybox-bg{opacity:.3} */
+
+  /* ---------- Spacing (px values by frequency: 10,20,5,15,8,30,16,12,24…) --- */
+  --bravo-space-1: 4px;
+  --bravo-space-2: 5px;
+  --bravo-space-3: 8px;
+  --bravo-space-4: 10px;
+  --bravo-space-5: 12px;
+  --bravo-space-6: 15px;
+  --bravo-space-7: 16px;
+  --bravo-space-8: 20px;  /* card padding (.v24-basket-block), section gaps */
+  --bravo-space-9: 24px;
+  --bravo-space-10: 30px; /* between steps / headings */
+  --bravo-space-11: 40px; /* basket layout gap */
+  --bravo-space-12: 60px; /* .v23-section bottom margin */
+  --bravo-card-padding: 20px 27px 25px; /* src: .content-block */
+
+  /* ---------- Layout --------------------------------------------------------- */
+  --bravo-container-max: 1328px;      /* src: .container (+10px side padding) */
+  --bravo-container-padding: 10px;
+  --bravo-container-wide-max: 1480px; /* src: .v24-wide-container (+20px padding) */
+  --bravo-sidebar-width: 378px;       /* src: .v24-basket-layout__side */
+  /* Breakpoints of the v24-v26 code (use in @media max-width): 479 / 639 / 767 / 1023 / 1279 / 1439.
+     Legacy code also uses 500 / 600 / 768 / 992 / 1160. Mobile header (v26) switches at 767. */
+  --bravo-bp-xs: 479px;
+  --bravo-bp-sm: 639px;
+  --bravo-bp-md: 767px;
+  --bravo-bp-lg: 1023px;
+  --bravo-bp-xl: 1279px;
+  --bravo-bp-2xl: 1439px;
+
+  /* ---------- Motion ----------------------------------------------------------- */
+  --bravo-transition-fast: 0.2s ease;  /* .v25-tag, .lessons-filter__checkbox-button */
+  --bravo-transition: 0.3s;            /* "all .3s" ×29, --transition-speed: 300ms */
+  --bravo-transition-slow: 0.5s;       /* .button (hover sweep container) */
+
+  /* ---------- Component tokens (for the slot picker / manager page) ------- */
+  --bravo-control-height: 45px;     /* .button, header search */
+  --bravo-control-height-lg: 50px;  /* button.button, base input/select, .v25-input */
+  --bravo-control-height-sm: 40px;  /* .v23-input, chips, .input-value */
+  --bravo-button-padding-x: 25px;
+  --bravo-button-min-width: 210px;
+
+  /* chip = .lessons-filter__checkbox-button (checked = pink) / .v25-tag look */
+  --bravo-chip-height: 40px;
+  --bravo-chip-padding-x: 14px;
+  --bravo-chip-radius: var(--bravo-radius-sm);
+  --bravo-chip-font-size: 16px;
+  --bravo-chip-bg: var(--bravo-purple-150);
+  --bravo-chip-color: var(--bravo-purple-700);
+  --bravo-chip-bg-hover: #D0C5DD;   /* src: .v25-tag:hover */
+  --bravo-chip-bg-selected: var(--bravo-pink-500); /* src: .lessons-filter__checkbox-input:checked + …-button; alt: var(--bravo-purple-600) */
+  --bravo-chip-color-selected: #FFFFFF;
+  --bravo-chip-disabled-opacity: 0.35; /* src: .v23-checkbox__input:disabled */
+
+  /* tabs = .v24-basket-checkout__tabs-item */
+  --bravo-tab-bg: var(--bravo-purple-50);
+  --bravo-tab-color: var(--bravo-purple-600);
+  --bravo-tab-bg-active: var(--bravo-purple-600);
+  --bravo-tab-color-active: #FFFFFF;
+  --bravo-tab-gap: 8px;
+
+  /* switch = .v24-switch */
+  --bravo-switch-width: 50px;
+  --bravo-switch-height: 30px;
+  --bravo-switch-bg-off: var(--bravo-purple-25);
+  --bravo-switch-border-off: #DCD3E7;
+  --bravo-switch-bg-on: #6C458E;
+}

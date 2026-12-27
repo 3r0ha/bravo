@@ -1,0 +1,36 @@
+name: bravo-slots
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bravo
+      POSTGRES_PASSWORD: bravo
+      POSTGRES_DB: bravo_slots
+    ports:
+      - "127.0.0.1:55441:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./service/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bravo -d bravo_slots"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: ./service
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: ./service/.env
+    environment:
+      DATABASE_URL: postgres://bravo:bravo@db:5432/bravo_slots
+      HOST: 0.0.0.0
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    profiles: ["app"]
+
+volumes:
+  db-data:

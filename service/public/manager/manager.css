@@ -1,0 +1,222 @@
+/* Раздел менеджера: время доставки, заказы, режим показа. */
+
+.mgr { padding-top: 28px; }
+
+/* ---------- Верх: заголовок и сводка ---------- */
+.mgr-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+.mgr-top__title { font-size: 34px; font-weight: 900; }
+.mgr-top__date { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: rgba(30, 21, 41, .65); font-size: 16px; }
+.mgr-top__date .i { color: var(--bravo-purple-500); }
+.mgr-stats { display: grid; grid-template-columns: repeat(4, minmax(130px, auto)); gap: 10px; }
+.mgr-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-1); }
+.mgr-stat__label { font-size: 13px; color: rgba(30, 21, 41, .55); white-space: nowrap; }
+.mgr-stat__value { font-size: 22px; font-weight: 900; color: #1E1529; white-space: nowrap; }
+.mgr-stat.is-accent { background: var(--bravo-purple-600); }
+.mgr-stat.is-accent .mgr-stat__label { color: rgba(255, 255, 255, .75); }
+.mgr-stat.is-accent .mgr-stat__value { color: #fff; }
+
+.mgr-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; align-items: start; }
+.mgr-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.mgr-section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.mgr-section-head .card__lead { margin-bottom: 8px; max-width: 520px; }
+.mgr-today__bulk { display: flex; gap: 6px; }
+
+/* ---------- Часы на сегодня ---------- */
+.mgr-slots { display: flex; flex-direction: column; margin-top: 6px; }
+.slot-row {
+  display: grid; grid-template-columns: 130px 200px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 14px 12px; margin: 0 -12px; border-radius: 10px; transition: background .2s;
+}
+.slot-row + .slot-row { box-shadow: 0 -1px 0 #F0ECF5; }
+.slot-row:hover { background: #FBFAFD; }
+.slot-row__time { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.slot-row__status { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.slot-row__sub { font-size: 13px; color: rgba(30, 21, 41, .55); }
+.slot-row__orders { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.slot-row.is-past .slot-row__time { color: rgba(30, 21, 41, .35); }
+.slot-row.is-open .slot-row__time { color: var(--bravo-purple-600); }
+
+.order-chip {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #FCE4EF; color: var(--bravo-pink-600);
+  font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.order-chip:hover { background: var(--bravo-pink-500); color: #fff; }
+
+.mgr-now { position: relative; display: flex; align-items: center; margin: 4px 0; }
+.mgr-now::before { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: var(--bravo-pink-500); opacity: .5; }
+.mgr-now span { position: relative; padding: 2px 10px; border-radius: 999px; background: var(--bravo-pink-500); color: #fff; font-size: 12px; font-weight: 800; }
+
+/* Переключатель (как .v24-switch на сайте, чуть крупнее для удобства) */
+.switch {
+  position: relative; width: 56px; height: 32px; padding: 0; flex: none; border: 0; border-radius: 999px;
+  background: #DDD6E6; cursor: pointer; transition: background .2s;
+}
+.switch::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--bravo-switch-bg-on); }
+.switch[aria-checked="true"]::after { transform: translateX(24px); }
+.switch:disabled { opacity: .35; cursor: not-allowed; }
+.switch:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* Сколько заказов в час */
+.mgr-capacity { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: var(--bravo-purple-50); }
+.mgr-capacity__text { display: flex; flex-direction: column; gap: 2px; }
+.mgr-capacity__text span { font-size: 14px; color: rgba(30, 21, 41, .6); }
+.mgr-capacity__control { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-1); }
+.mgr-capacity__btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--bravo-purple-75); color: var(--bravo-purple-600); cursor: pointer; }
+.mgr-capacity__btn:hover { background: var(--bravo-purple-150); }
+.mgr-capacity__btn:disabled { opacity: .35; cursor: not-allowed; }
+.mgr-capacity__btn .i { width: 18px; height: 18px; stroke-width: 2.5; }
+.mgr-capacity__value { min-width: 96px; text-align: center; font-weight: 800; font-size: 16px; }
+
+.mgr-empty { display: flex; align-items: center; gap: 12px; padding: 18px; border-radius: 12px; background: var(--bravo-purple-50); color: rgba(30, 21, 41, .7); }
+.mgr-empty .i { color: var(--bravo-purple-500); }
+
+/* ---------- Заказы ---------- */
+.order-group + .order-group { margin-top: 18px; }
+.order-group__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.order-group__head b { font-size: 16px; }
+.order-group__head span:not(.pill) { color: rgba(30, 21, 41, .55); font-size: 14px; }
+.order {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 16px; align-items: start;
+  padding: 14px 16px; border: 1px solid #EEEAF3; border-radius: 12px; scroll-margin-top: 100px; transition: border-color .3s, background .3s;
+}
+.order + .order { margin-top: 8px; }
+.order:target, .order.is-new { border-color: var(--bravo-pink-500); background: #FFF7FB; }
+.order.is-new { animation: order-in .6s var(--ease); }
+@keyframes order-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.order__time { padding: 6px 10px; border-radius: 8px; background: var(--bravo-purple-600); color: #fff; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.order__main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.order__head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.order__head b { font-size: 16px; }
+.order__line { display: flex; align-items: flex-start; gap: 8px; color: rgba(30, 21, 41, .75); font-size: 14px; text-decoration: none; }
+.order__line .i { margin-top: 2px; color: var(--bravo-purple-500); }
+a.order__line:hover { color: var(--bravo-pink-500); }
+.order__comment { font-style: italic; }
+.order__items { margin-top: 4px; font-size: 14px; color: var(--bravo-purple-600); font-weight: 600; }
+.order__total { font-size: 18px; font-weight: 900; white-space: nowrap; }
+
+/* ---------- Что видят покупатели ---------- */
+.mgr-days { display: flex; flex-direction: column; margin-bottom: 16px; }
+.mgr-day { padding: 12px 0; }
+.mgr-day + .mgr-day { border-top: 1px solid #F0ECF5; }
+.mgr-day__head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.mgr-day__head span { color: rgba(30, 21, 41, .55); font-size: 14px; }
+.mgr-day__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mgr-chip { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px; background: var(--bravo-purple-150); color: var(--bravo-purple-700); font-weight: 700; font-size: 14px; }
+.mgr-chip.is-off { background: transparent; border: 1px dashed #D5CDE0; color: rgba(30, 21, 41, .5); font-weight: 600; }
+
+/* ---------- Режим показа ---------- */
+.mgr-showcase { border: 2px dashed #E3D8EF; box-shadow: none; background: #FDFCFE; }
+.scenarios { display: flex; flex-direction: column; gap: 8px; }
+.scenario {
+  display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 12px 14px; border: 2px solid #ECE6F2; border-radius: 12px;
+  background: #fff; text-align: left; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.scenario:hover { border-color: var(--bravo-purple-300); }
+.scenario:focus-visible { outline: none; box-shadow: var(--ring); }
+.scenario.is-active { border-color: var(--bravo-purple-600); background: #F8F4FC; cursor: default; }
+.scenario__radio { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 2px solid #C9BFD6; background: #fff; }
+.scenario.is-active .scenario__radio { border: 6px solid var(--bravo-purple-600); }
+.scenario__text { display: flex; flex-direction: column; gap: 2px; }
+.scenario__text b { font-size: 15px; }
+.scenario__text span { font-size: 13px; color: rgba(30, 21, 41, .6); }
+.mgr-custom-time { margin-top: 14px; }
+.mgr-custom-time summary { color: var(--bravo-purple-500); font-weight: 600; cursor: pointer; font-size: 14px; }
+.mgr-custom-time__form { display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; }
+.mgr-custom-time__form .field { flex: 1; }
+
+/* ---------- Вход ---------- */
+.mgr-login { display: grid; place-items: center; padding-top: 56px; }
+.mgr-login__card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; padding: 32px; }
+.mgr-login__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--bravo-purple-75); color: var(--bravo-purple-600); }
+.mgr-login__title { font-size: 26px; font-weight: 900; }
+.mgr-login__lead { margin: -8px 0 4px; }
+.mgr-alert { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--bravo-color-danger-bg); color: #C4121F; font-size: 14px; font-weight: 600; }
+
+.mgr-user { display: flex; align-items: center; gap: 10px; }
+.mgr-user__avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bravo-purple-75); color: var(--bravo-purple-600); font-weight: 900; }
+.mgr-user__name { font-weight: 700; }
+.mgr-user form { margin: 0; }
+
+@media (max-width: 1279px) {
+  .mgr-grid { grid-template-columns: minmax(0, 1fr) 360px; }
+  .slot-row { grid-template-columns: 120px 170px minmax(0, 1fr) auto; }
+}
+@media (max-width: 1023px) {
+  .mgr-grid { grid-template-columns: 1fr; }
+  .mgr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
+@media (max-width: 767px) {
+  .mgr { padding-top: 18px; }
+  .mgr-top__title { font-size: 26px; }
+  .slot-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .slot-row__time { grid-column: 1; }
+  .slot-row__status { grid-column: 1; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .slot-row__orders { grid-column: 1; }
+  .slot-row .switch { grid-column: 2; grid-row: 1 / span 3; }
+  .mgr-capacity { flex-direction: column; align-items: flex-start; }
+  .order { grid-template-columns: 1fr; gap: 8px; }
+  .order__time { justify-self: start; }
+  .mgr-user__name, .mgr-user__logout { display: none; }
+  .mgr-today__bulk { width: 100%; }
+}
+
+/* ---------- Расписание на любые дни ---------- */
+.mgr-datepick {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  border: 1px solid #E4DEEC; border-radius: 999px; background: #fff; color: var(--bravo-purple-600); font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.mgr-datepick:hover { border-color: var(--bravo-purple-300); }
+.mgr-datepick:focus-within { box-shadow: var(--ring); }
+.mgr-datepick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.mgr-datepick input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.week { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; align-items: stretch; margin: 6px 0 8px; }
+.week__legend { display: flex; align-items: center; gap: 6px; margin: 0 0 18px; font-size: 13px; color: rgba(30, 21, 41, .55); }
+.week__legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bravo-pink-500); flex: none; }
+.week__nav { display: grid; place-items: center; border: 1px solid #E4DEEC; border-radius: 12px; background: #fff; color: var(--bravo-purple-600); cursor: pointer; }
+.week__nav:hover { border-color: var(--bravo-purple-300); }
+.week__nav:disabled { opacity: .35; cursor: not-allowed; }
+.week__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.wday {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 8px 4px 10px;
+  border: 2px solid #ECE6F2; border-radius: 12px; background: #fff; color: #1E1529; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.wday:hover { border-color: var(--bravo-purple-300); }
+.wday:focus-visible { outline: none; box-shadow: var(--ring); }
+.wday__dow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: rgba(30, 21, 41, .55); }
+.wday.is-today .wday__dow { color: var(--bravo-pink-500); text-transform: none; letter-spacing: 0; }
+.wday__num { font-size: 24px; font-weight: 900; line-height: 1.1; }
+.wday__mon { font-size: 12px; color: rgba(30, 21, 41, .55); }
+.wday__sum { margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: #E4F7E9; color: #1D7A3A; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.wday.is-closed .wday__sum { background: #F0EEF3; color: #6E6679; }
+.wday.is-weekend:not(.is-selected) { background: #FAF9FC; }
+.wday.is-weekend .wday__num { color: rgba(30, 21, 41, .55); }
+.wday__dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--bravo-pink-500); }
+.wday.is-selected { border-color: var(--bravo-purple-600); background: var(--bravo-purple-600); color: #fff; }
+.wday.is-selected .wday__dow, .wday.is-selected .wday__mon, .wday.is-selected .wday__num { color: #fff; }
+.wday.is-selected .wday__sum { background: rgba(255, 255, 255, .2); color: #fff; }
+.wday.is-selected .wday__dot { background: #fff; }
+
+.day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+.day-head__title { font-size: 22px; font-weight: 900; }
+.day-head__sub { margin: 2px 0 0; color: rgba(30, 21, 41, .55); font-size: 14px; }
+.day-head__sub.is-changed { color: var(--bravo-pink-600); font-weight: 700; }
+.day-head__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+#day-note { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 4px; }
+.day-note { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bravo-purple-50); color: rgba(30, 21, 41, .75); font-size: 14px; }
+.day-note .i { margin-top: 2px; color: var(--bravo-purple-500); }
+
+.mgr-day { display: block; width: 100%; text-align: left; border: 0; background: none; cursor: pointer; border-radius: 10px; padding: 12px 8px; margin: 0 -8px; width: calc(100% + 16px); }
+.mgr-day:hover { background: #FBFAFD; }
+
+@media (max-width: 767px) {
+  .week { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 4px; }
+  .week__days { display: flex; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .week__days::-webkit-scrollbar { display: none; }
+  .wday { flex: none; width: 64px; }
+  .day-head__actions { width: 100%; }
+}

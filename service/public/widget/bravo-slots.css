@@ -1,0 +1,152 @@
+/* БРАВО — выбор дня и времени доставки. Цвета — из CSS brav-o.ru (docs/research/02-design.md).
+   Переменные --bravo-* берутся из токенов сайта, если они подключены; иначе — значения по умолчанию. */
+
+.bravo-slots { font-family: var(--bravo-font-family, inherit); color: #1E1529; }
+.bravo-slots button { font-family: inherit; }
+
+.bravo-slots__title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: rgba(30, 21, 41, .5); margin: 0 0 8px; }
+.bravo-slots__title ~ .bravo-slots__title { margin-top: 20px; }
+
+/* --- Дни --- */
+.bravo-slots__days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bravo-slots__day {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 76px; padding: 10px 14px;
+  border: 2px solid #E4DEEC; border-radius: 12px; background: #fff; color: #1E1529; text-align: left; cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.bravo-slots__day:hover { border-color: var(--bravo-purple-300, #A89AC0); }
+.bravo-slots__day-name { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.bravo-slots__day-date { font-size: 13px; color: rgba(30, 21, 41, .6); }
+.bravo-slots__day-avail { margin-top: 4px; font-size: 12px; font-weight: 700; color: #1D7A3A; }
+.bravo-slots__day.is-off .bravo-slots__day-name { color: rgba(30, 21, 41, .45); }
+.bravo-slots__day.is-off .bravo-slots__day-avail { color: rgba(30, 21, 41, .45); }
+.bravo-slots__day.is-active { border-color: var(--bravo-purple-600, #4F2A6D); background: var(--bravo-purple-600, #4F2A6D); color: #fff; }
+.bravo-slots__day.is-active .bravo-slots__day-name,
+.bravo-slots__day.is-active .bravo-slots__day-date,
+.bravo-slots__day.is-active .bravo-slots__day-avail { color: #fff; }
+.bravo-slots__day.is-active .bravo-slots__day-date { opacity: .8; }
+
+/* --- Время --- */
+.bravo-slots__chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.bravo-slots__chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 52px; padding: 0 12px;
+  border: 2px solid #D9CFE6; border-radius: 10px; background: #fff; color: var(--bravo-purple-700, #483563);
+  font-size: 17px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .1s;
+}
+.bravo-slots__chip:hover { border-color: var(--bravo-purple-500, #63438D); background: #FBF9FD; }
+.bravo-slots__chip:active { transform: translateY(1px); }
+.bravo-slots__chip.is-selected { border-color: var(--bravo-pink-500, #E01F72); background: var(--bravo-pink-500, #E01F72); color: #fff; }
+.bravo-slots__short { display: none; }
+.bravo-slots__check { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bravo-slots__icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.bravo-slots__day:focus-visible,
+.bravo-slots__chip:focus-visible,
+.bravo-slots__retry:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(99, 67, 141, .35); }
+
+/* --- Пустые состояния --- */
+.bravo-slots__empty {
+  display: flex; align-items: center; gap: 10px; padding: 16px; border-radius: 10px;
+  background: var(--bravo-purple-50, #F7F6FA); color: rgba(30, 21, 41, .7); font-size: 15px;
+}
+.bravo-slots__empty .bravo-slots__icon { color: var(--bravo-purple-500, #63438D); }
+.bravo-slots__empty--error { background: #FFF1F5; color: var(--bravo-pink-600, #C0246F); }
+.bravo-slots__retry { border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; }
+
+/* --- Итог выбора --- */
+.bravo-slots__note {
+  display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 16px; border-radius: 10px;
+  background: var(--bravo-purple-50, #F7F6FA); color: rgba(30, 21, 41, .7); font-size: 15px;
+}
+.bravo-slots__note .bravo-slots__icon { color: var(--bravo-purple-500, #63438D); }
+.bravo-slots__note.is-set { background: #F5ECFA; color: var(--bravo-purple-600, #4F2A6D); font-weight: 800; }
+.bravo-slots__note.is-set .bravo-slots__check { color: var(--bravo-pink-500, #E01F72); }
+.bravo-slots__note.is-warning { background: #FFF1F5; color: var(--bravo-pink-600, #C0246F); font-weight: 700; }
+
+/* --- Загрузка --- */
+.bravo-slots__skeleton i {
+  display: block; height: 76px; border-radius: 12px;
+  background: linear-gradient(90deg, #F2EFF6 0%, #E9E4F0 50%, #F2EFF6 100%); background-size: 200% 100%;
+  animation: bravo-slots-shimmer 1.2s ease-in-out infinite;
+}
+.bravo-slots__skeleton .bravo-slots__chips { margin-top: 28px; }
+.bravo-slots__skeleton .bravo-slots__chips i { height: 52px; border-radius: 10px; }
+@keyframes bravo-slots-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+@media (max-width: 479px) {
+  .bravo-slots__days { gap: 6px; }
+  .bravo-slots__day { min-height: 70px; padding: 8px; border-radius: 10px; }
+  .bravo-slots__day-name { font-size: 14px; letter-spacing: -.01em; }
+  .bravo-slots__day-date { font-size: 12px; }
+  .bravo-slots__full { display: none; }
+  .bravo-slots__short { display: inline; }
+  .bravo-slots__chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bravo-slots__chip { font-size: 16px; }
+}
+
+/* --- Любая другая дата --- */
+.bravo-slots__other { margin-top: 10px; }
+.bravo-slots__other-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 16px;
+  border: 2px dashed #D9CFE6; border-radius: 12px; background: #fff; color: var(--bravo-purple-600, #4F2A6D);
+  text-align: left; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.bravo-slots__other-btn:hover { border-color: var(--bravo-purple-500, #63438D); background: #FBF9FD; }
+.bravo-slots__other-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(99, 67, 141, .35); }
+.bravo-slots__other-btn .bravo-slots__icon { width: 20px; height: 20px; color: var(--bravo-purple-500, #63438D); }
+.bravo-slots__other-text { display: flex; flex-direction: column; gap: 1px; }
+.bravo-slots__other-text b { font-size: 16px; font-weight: 800; }
+.bravo-slots__other-change { margin-left: auto; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.bravo-slots__chevron { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.bravo-slots__other-text + .bravo-slots__chevron { margin-left: auto; }
+.bravo-slots__other-btn.is-open .bravo-slots__chevron { transform: rotate(180deg); }
+.bravo-slots__other-btn.is-active { border-style: solid; border-color: var(--bravo-purple-600, #4F2A6D); background: var(--bravo-purple-600, #4F2A6D); color: #fff; }
+.bravo-slots__other-btn.is-active .bravo-slots__icon,
+.bravo-slots__other-btn.is-active .bravo-slots__day-avail { color: #fff; }
+.bravo-slots__other-btn.is-active .bravo-slots__day-avail { margin-top: 0; opacity: .9; }
+
+.bravo-slots__calendar-wrap { margin-top: 10px; padding: 16px; border: 1px solid #ECE6F2; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(48, 27, 77, .08); }
+.bravo-slots__calendar-hint { margin: 10px 0 0; font-size: 13px; color: rgba(30, 21, 41, .55); }
+.bravo-slots__native-date { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #DDD6E6; border-radius: 8px; font: inherit; }
+
+/* jQuery UI Datepicker в цветах БРАВО (тема jQuery UI не нужна) */
+.bravo-slots .ui-datepicker { width: 100%; max-width: 420px; margin: 0 auto; font-family: inherit; }
+.bravo-slots .ui-helper-clearfix::after { content: ''; display: table; clear: both; }
+.bravo-slots .ui-datepicker-header { position: relative; display: flex; align-items: center; justify-content: center; height: 40px; margin-bottom: 8px; }
+.bravo-slots .ui-datepicker-title { font-size: 17px; font-weight: 800; color: #1E1529; }
+.bravo-slots .ui-datepicker-prev,
+.bravo-slots .ui-datepicker-next {
+  position: absolute; top: 2px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bravo-purple-75, #F4EAFC); color: var(--bravo-purple-600, #4F2A6D); cursor: pointer; text-decoration: none;
+}
+.bravo-slots .ui-datepicker-prev { left: 0; }
+.bravo-slots .ui-datepicker-next { right: 0; }
+.bravo-slots .ui-datepicker-prev:hover,
+.bravo-slots .ui-datepicker-next:hover { background: var(--bravo-purple-150, #DCD3E8); }
+.bravo-slots .ui-datepicker-prev .ui-icon,
+.bravo-slots .ui-datepicker-next .ui-icon { font-size: 0; }
+.bravo-slots .ui-datepicker-prev::before,
+.bravo-slots .ui-datepicker-next::before {
+  content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateX(2px) rotate(45deg);
+}
+.bravo-slots .ui-datepicker-next::before { transform: translateX(-2px) rotate(-135deg); }
+.bravo-slots .ui-datepicker-prev.ui-state-disabled,
+.bravo-slots .ui-datepicker-next.ui-state-disabled { opacity: .3; cursor: default; }
+.bravo-slots .ui-datepicker-calendar { width: 100%; border-collapse: separate; border-spacing: 4px; }
+.bravo-slots .ui-datepicker-calendar th { padding: 4px 0; font-size: 12px; font-weight: 700; color: rgba(30, 21, 41, .5); text-transform: uppercase; }
+.bravo-slots .ui-datepicker-calendar th.ui-datepicker-week-end { color: var(--bravo-pink-500, #E01F72); }
+.bravo-slots .ui-datepicker-calendar td { padding: 0; text-align: center; }
+.bravo-slots .ui-datepicker-calendar td a,
+.bravo-slots .ui-datepicker-calendar td span {
+  display: grid; place-items: center; height: 42px; border-radius: 10px; font-size: 15px; text-decoration: none;
+}
+.bravo-slots .ui-datepicker-calendar td.is-available a {
+  background: #fff; border: 2px solid #D9CFE6; color: var(--bravo-purple-700, #483563); font-weight: 800;
+}
+.bravo-slots .ui-datepicker-calendar td.is-available a:hover { border-color: var(--bravo-purple-500, #63438D); background: #FBF9FD; }
+.bravo-slots .ui-datepicker-calendar td.ui-datepicker-today a,
+.bravo-slots .ui-datepicker-calendar td.ui-datepicker-today span { box-shadow: inset 0 -3px 0 var(--bravo-pink-500, #E01F72); }
+.bravo-slots .ui-datepicker-calendar td.ui-datepicker-current-day a { background: var(--bravo-purple-600, #4F2A6D); border-color: var(--bravo-purple-600, #4F2A6D); color: #fff; }
+.bravo-slots .ui-datepicker-calendar td.ui-state-disabled span { color: rgba(30, 21, 41, .28); background: transparent; }
+.bravo-slots .ui-datepicker-calendar td.is-weekend.ui-state-disabled span { background: #F6F4F9; }
+.bravo-slots .ui-datepicker-calendar td.ui-datepicker-other-month span { visibility: hidden; }

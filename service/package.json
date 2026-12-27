@@ -1,0 +1,45 @@
+{
+  "name": "bravo-delivery-slots",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Сервис слотов доставки шаров БРАВО: менеджерский раздел + публичный API + jQuery-виджет для сайта",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "node --env-file-if-exists=.env src/cli/migrate.ts",
+    "manager:create": "node --env-file-if-exists=.env src/cli/create-manager.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo:reset": "node --env-file-if-exists=.env src/cli/demo-reset.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/secure-session": "^8.4.2",
+    "@fastify/static": "^11.0.0",
+    "@fontsource-variable/nunito-sans": "^5.3.1",
+    "alpinejs": "3",
+    "fastify": "^5.12.10",
+    "jquery": "3.7.1",
+    "jquery-ui": "1",
+    "jquery.maskedinput": "1.4.1",
+    "pg": "^8.23.1",
+    "toastr": "2.1.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
